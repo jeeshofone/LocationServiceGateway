@@ -128,6 +128,11 @@ Resources:
         DomainName: !Ref DomainName
         CertificateArn: !Ref Certificate
         EndpointConfiguration: REGIONAL
+        # Hybrid post-quantum key exchange (X25519MLKEM768 and friends) for TLS 1.3,
+        # still accepting TLS 1.2. Enhanced policies need an endpoint access mode;
+        # BASIC first, as AWS advises, then STRICT once traffic has been checked.
+        SecurityPolicy: SecurityPolicy_TLS13_1_2_PQ_2025_09
+        EndpointAccessMode: BASIC
         Route53:
           HostedZoneId: !Ref HostedZoneId
           Region: !Ref AWS::Region
